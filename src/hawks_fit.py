@@ -81,7 +81,7 @@ def player_fit_columns(df: pd.DataFrame) -> pd.DataFrame:
     df["STOCKS_100"] = df["STL_100"] + df["BLK_100"]
     df["TOV_SAFE"] = -df["TM_TOV_PCT"]
     df["FOUL_SAFE"] = -df["PF_100"]
-    cols = {c for v in METRICS.values() for c in v[2]}
+    cols = sorted({c for v in METRICS.values() for c in v[2]})
     for c in cols:
         df[f"P_{c}"] = np.nan
         df.loc[q, f"P_{c}"] = df.loc[q, c].rank(pct=True) * 100
