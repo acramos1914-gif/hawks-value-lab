@@ -1,0 +1,20 @@
+{
+  "2025-26": {
+    "n_players": 377,
+    "min_minutes": 500,
+    "production_vs_vorp": 0.905,
+    "production_vs_win_shares": 0.819,
+    "rate_vs_bpm": 0.85,
+    "rate_vs_ws48": 0.704,
+    "production_vs_vorp_spearman": 0.825
+  },
+  "2026-27": {
+    "n_players": 298,
+    "min_minutes": 250,
+    "production_vs_vorp": 0.858,
+    "production_vs_win_shares": 0.782,
+    "rate_vs_bpm": 0.806,
+    "rate_vs_ws48": 0.677,
+    "production_vs_vorp_spearman": 0.757
+  }
+}

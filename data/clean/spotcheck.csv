@@ -1,0 +1,9 @@
+player,PPG_nba_api,PPG_bref,MPG_nba_api,MPG_bref,TS_nba_api,TS_bref,salary_source,salary_crosscheck,match
+Jalen Johnson,22.5,22.5,35.2,35.2,0.581,0.579,30000000,30000000,True
+Dyson Daniels,11.9,11.9,33.2,33.2,0.542,0.546,25000000,25000000,True
+Onyeka Okongwu,15.2,15.2,31.0,31.0,0.592,0.594,16120000,16120000,True
+Nickeil Alexander-Walker,20.8,20.8,33.4,33.4,0.61,0.611,14403710,14403710,True
+Nikola Jokić,27.7,27.7,34.8,34.8,0.67,0.671,59033114,59033114,True
+Shai Gilgeous-Alexander,31.1,31.1,33.2,33.2,0.665,0.666,40806150,40806150,True
+Deni Avdija,24.2,24.2,33.3,33.3,0.6,0.601,13125000,13125000,True
+Neemias Queta,10.2,10.2,25.3,25.3,0.674,0.67,2667944,2667944,True
