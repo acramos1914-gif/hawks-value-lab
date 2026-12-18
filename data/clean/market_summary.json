@@ -1,0 +1,31 @@
+{
+  "hawks_2027_28_committed": 136675757.0,
+  "hawks_expiring": [
+    [
+      "CJ McCollum",
+      21000000.0
+    ],
+    [
+      "Luguentz Dort",
+      18222222.0
+    ],
+    [
+      "Jock Landale",
+      14100000.0
+    ]
+  ],
+  "hawks_payroll": 193345720.0,
+  "sellers": [
+    "SAC",
+    "MIL",
+    "LAC",
+    "UTA",
+    "NOP",
+    "CHA",
+    "WAS",
+    "BKN",
+    "TOR",
+    "CLE"
+  ],
+  "n_expiring_rated": 69
+}

@@ -18,7 +18,7 @@ Everything here uses public data. It uses no team data and makes no claim to kno
 
 `data/raw/MANIFEST.json` records the exact URL or endpoint and the pull time for every raw file.
 
-**Trades after the salary snapshot.** When nba_api's current team differs from the snapshot's team, nba_api wins. Six players were affected at the last pull (flagged in `data/clean/players.csv` as `TEAM_CHANGED_SINCE_SNAPSHOT`).
+**Trades after the salary snapshot.** When nba_api's current team differs from the snapshot's team, nba_api wins. Eleven players were affected at the last pull (2026-12-18) (flagged in `data/clean/players.csv` as `TEAM_CHANGED_SINCE_SNAPSHOT`).
 
 **Who is missing.** Two-way contracts have no salary in the source, so those players aren't rated. 23 salaried players have no 2026-27 minutes (injured or not yet in the rotation). They appear in the Hawks contract table as "not rated" and nowhere else.
 
@@ -38,11 +38,11 @@ Game Score has efficiency built in: every missed shot and free throw costs point
 Production = (rate − replacement rate) × possessions played per team game / 100
 ```
 
-The result is in box-score points above a replacement-level player, per team game. Replacement rate is the 20th percentile of rated players, weighted by minutes (14.9 at the last run). Minutes per team game captures both role and availability, so a great rate in 12 minutes a night counts for less than a good one in 34.
+The result is in box-score points above a replacement-level player, per team game. Replacement rate is the 20th percentile of rated players, weighted by minutes (14.8 at the last run). Minutes per team game captures both role and availability, so a great rate in 12 minutes a night counts for less than a good one in 34.
 
 **Two seasons, blended.** 2026-27 minutes count fully and 2025-26 minutes count half, for both the rate and the minutes-per-team-game. This steadies a 25-game sample without letting last season dominate.
 
-**Sample filter.** A player is rated if he has at least **250 minutes in 2026-27**, about 10 minutes a game so far. 298 players qualified at the last run; 295 of them have a salary.
+**Sample filter.** A player is rated if he has at least **250 minutes in 2026-27**, about 10 minutes a game so far. 304 players qualified at the last run; 301 of them have a salary.
 
 ### Validation
 
@@ -51,17 +51,17 @@ The same metric was computed for single seasons and correlated with Basketball-R
 | Season | n | Production vs. VORP | Production vs. Win Shares | Rate vs. BPM | Rate vs. WS/48 |
 |---|---|---|---|---|---|
 | 2025-26 (complete, 500+ min) | 377 | **0.91** | 0.82 | 0.85 | 0.70 |
-| 2026-27 (through Dec 1, 250+ min) | 298 | 0.86 | 0.78 | 0.81 | 0.68 |
+| 2026-27 (through Dec 1, 250+ min) | 304 | 0.86 | 0.79 | 0.80 | 0.68 |
 
 Those correlations are high enough to use Production as a transparent stand-in for the established metrics. Agreement with VORP and BPM is partly by construction, since all three are box-score models. That means they **share the same blind spots** (Section 6). It doesn't make them independent truth.
 
 ## 3. Contract value
 
 - **Production per $1M** = Production ÷ 2026-27 salary in millions. Simple, but it rewards minimum contracts heavily.
-- **Market value** = what the league typically pays for this much production. It's fit on **194 veteran contracts** (5+ years of experience, so rookie-scale deals, which the CBA prices rather than the market, don't drag the line down):
+- **Market value** = what the league typically pays for this much production. It's fit on **198 veteran contracts** (5+ years of experience, so rookie-scale deals, which the CBA prices rather than the market, don't drag the line down):
 
   ```
-  Market value = $2.3M + $6.22M × Production   (capped at 35% of the cap, the max)
+  Market value = $2.3M + $6.15M × Production   (capped at 35% of the cap, the max)
   ```
 
   The line is anchored so a replacement-level player (Production 0) is worth about a minimum contract, which is what "replacement level" means. The slope is the least-squares price of production above that. R² = 0.32.
@@ -83,9 +83,9 @@ The sign is flipped where lower is better, so a negative gap always means the Ha
 
 | Gap | Hawks | Top-8 avg | Hawks rank |
 |---|---|---|---|
-| Free-throw rate | 0.224 | 0.282 | 30th |
-| 3-point % | 33.5% | 36.4% | 28th |
-| Opp. FG% at the rim (<6 ft) | 66.3% | 60.9% | 23rd |
+| 3-point % | 33.3% | 36.4% | 29th |
+| Opp. FG% at the rim (<6 ft) | 66.6% | 60.7% | 25th |
+| Free-throw rate | 0.227 | 0.283 | 30th |
 
 Each gap maps to player stats:
 
@@ -108,7 +108,27 @@ A player's **fit** is his average league percentile on those stats. Players who 
 
   This is a note, not a CBA engine. It ignores the 200% band for small salaries, apron hard caps and aggregation limits, base-year compensation, trade restrictions on recently signed players, and trade exceptions.
 
-## 6. Limits and caveats
+## 6. Market watch (second page)
+
+`src/market.py` and `docs/market.html` reuse the same production, market-value and fit numbers.
+
+- **Contract years** come from a second community copy of the 2026-27 contracts table (`willhatz/willhatzinfovizfinal`), which lists salaries through 2031-32 plus total guaranteed money. A contract is **expiring** when no 2027-28 salary is listed. When guaranteed money is less than the listed total, the next season is treated as an option or non-guaranteed year. The CSV doesn't separate player options from team options, so free-agent status is approximate.
+- **Positions** come from the Basketball-Reference mirror: guards = PG/SG, wings = SF, forwards = PF, centers = C. **Positional need** = the sum of rated players' production at each position, Hawks vs. the top-8 average.
+- **2027 free agents** = rated players on expiring deals, ranked by market value, with their fit for Atlanta's gaps. Players with under 5 years of experience are marked as likely restricted.
+- **Buyout watch** is a profile, not a prediction. It flags players who are 28+, on one of the ten worst records, have a contract ending this season (or a non-guaranteed next season), have seen their minutes drop 25%+ from last season, and were above replacement level last season.
+- **Trade ideas.** Targets are rated players on teams outside the top 8:
+  - at least $5M in salary, and not more than $3M overpaid;
+  - not a top-25 producer and not on a rookie deal;
+  - a fit for Atlanta's gaps, or a player at a position where the Hawks trail.
+
+  Outgoing salary comes only from Hawks veterans (5+ years), never from the untouchable list. Every package must:
+  - clear the simplified 125% + $250K rule for both teams (or fit under the partner's cap);
+  - keep Atlanta under the first apron;
+  - give the partner a reason: more than $1M of future guaranteed salary cleared, or a Hawks player at the 55th percentile or better for one of the partner's own three biggest gaps. Ideas without one are flagged "likely needs a pick."
+
+  No Hawks player appears in more than two ideas. Draft picks, base-year compensation, aggregation limits on recently acquired players and every team's actual preferences are not modeled.
+
+## 7. Limits and caveats
 
 - **Defense.** Box scores see steals, blocks and defensive rebounds, not positioning, switching, or the shots that never get taken. The tracking-data rim number helps for bigs and does little for perimeter defense.
 - **Scheme and role fit.** A player's numbers come from his current role on his current team. They may not carry over.
@@ -117,7 +137,7 @@ A player's **fit** is his average league percentile on those stats. Players who 
 - **Salary snapshot.** As of 2026-11-25, with later trades handled by team only. A signing or waiver after that date isn't reflected until the source updates.
 - **Market value is a league average.** It says what production usually costs, not what a specific player would sign for.
 
-## 7. Spot-check
+## 8. Spot-check
 
 `src/spotcheck.py` compares eight players (four Hawks plus Jokić, Gilgeous-Alexander, Avdija and Queta) against independent public copies. 2025-26 points and minutes per game come from nba_api and are checked against the Basketball-Reference mirror. 2026-27 salaries from our source are checked against a second community copy. At the last run all eight matched:
 

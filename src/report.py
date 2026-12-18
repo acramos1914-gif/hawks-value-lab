@@ -142,6 +142,7 @@ def build():
         "{{CAP_SRC}}": C.CAP["source"], "{{TAXLINE}}": m(C.CAP["tax_line"]),
         "{{SNAP}}": C.SALARY_SOURCE["snapshot"],
         "{{DATA}}": payload, "{{CHARTJS}}": chartjs,
+        "{{CSS}}": CSS, "{{NAV}}": NAV.format(a=' class="on"', b=""),
     }.items():
         page = page.replace(k, v)
     C.DOCS.mkdir(exist_ok=True)
@@ -150,15 +151,7 @@ def build():
     print(f"  wrote docs/index.html ({len(page) / 1024:.0f} KB)")
 
 
-TEMPLATE = r"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hawks Value Lab: contract value and trade fits, 2026-27</title>
-<meta name="description" content="Which NBA players produce well above their contract, and which of them fit what Atlanta needs. Public data only.">
-<style>
-:root{--bg:#f6f5f2;--card:#fff;--ink:#16181b;--ink2:#565b63;--ink3:#8a8f97;--line:#e4e2dd;--accent:#c8102e;--accent-soft:#fbe9ec;--neutral:#9aa0a6;--good:#0b7a3e;--bad:#b42318;color-scheme:light}
+CSS = r""":root{--bg:#f6f5f2;--card:#fff;--ink:#16181b;--ink2:#565b63;--ink3:#8a8f97;--line:#e4e2dd;--accent:#c8102e;--accent-soft:#fbe9ec;--neutral:#9aa0a6;--good:#0b7a3e;--bad:#b42318;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-text-size-adjust:100%}
 .wrap{max-width:920px;margin:0 auto;padding:28px 18px 60px}
@@ -201,10 +194,32 @@ summary{cursor:pointer;font-weight:600;color:var(--ink)}
 footer{font-size:13px;color:var(--ink3);margin-top:22px}
 a{color:var(--accent)}
 @media (max-width:560px){.wrap{padding:20px 12px 48px}section{padding:16px 12px}.lede{font-size:16px}}
-</style>
+nav.tabs{display:flex;gap:6px;margin:0 0 18px;flex-wrap:wrap}
+nav.tabs a{font-size:14px;font-weight:600;text-decoration:none;color:var(--ink2);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px}
+nav.tabs a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.tag.ok{background:#e7f4ec;color:var(--good)} .tag.pick{background:#fdf1e3;color:#9a5b00}
+.deal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.deal div{background:var(--bg);border-radius:8px;padding:8px 10px;font-size:14px}
+.deal b{display:block;font-size:12px;color:var(--ink2);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:560px){.deal{grid-template-columns:1fr}}
+"""
+
+NAV = """<nav class="tabs"><a href="index.html"{a}>Contract value &amp; fits</a><a href="market.html"{b}>Market watch: trades, free agents, buyouts</a></nav>"""
+
+TEMPLATE = r"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hawks Value Lab: contract value and trade fits, 2026-27</title>
+<meta name="description" content="Which NBA players produce well above their contract, and which of them fit what Atlanta needs. Public data only.">
+<style>
+{{CSS}}</style>
 </head>
 <body>
 <div class="wrap">
+{{NAV}}
 <header>
   <div class="kicker">Hawks Value Lab · 2026-27</div>
   <h1>Who's outplaying their contract, and who fits Atlanta?</h1>

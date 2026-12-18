@@ -1,11 +1,11 @@
 {
   "hawks_payroll": 193345720.0,
-  "hawks_record": "15-10",
-  "hawks_net_rating": 1.8,
-  "hawks_net_rank": 12,
+  "hawks_record": "16-10",
+  "hawks_net_rating": 2.0,
+  "hawks_net_rank": 11,
   "gaps": [
-    "FTA_RATE",
     "FG3_PCT",
-    "RIM_FG_ALLOWED"
+    "RIM_FG_ALLOWED",
+    "FTA_RATE"
   ]
 }

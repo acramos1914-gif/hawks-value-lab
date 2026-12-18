@@ -1,10 +1,10 @@
 {
   "intercept": 2300000,
-  "slope_per_unit": 6222894,
-  "r2": 0.315,
-  "n_veteran_contracts": 194,
+  "slope_per_unit": 6153400,
+  "r2": 0.325,
+  "n_veteran_contracts": 198,
   "max_salary": 57736350,
-  "ols_intercept": 11406393,
-  "ols_slope": 4383510,
-  "ols_r2": 0.442
+  "ols_intercept": 11092741,
+  "ols_slope": 4380253,
+  "ols_r2": 0.443
 }

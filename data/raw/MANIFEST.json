@@ -1,104 +1,104 @@
 {
   "players_base_totals_2026": {
     "file": "data/raw/players_base_totals_2026.csv",
-    "rows": 498,
+    "rows": 499,
     "source": "stats.nba.com via nba_api LeagueDashPlayerStats {'season': '2026-27', 'measure_type_detailed_defense': 'Base', 'per_mode_detailed': 'Totals'}",
-    "pulled_at_utc": "2026-12-15 17:34"
+    "pulled_at_utc": "2026-12-18 20:03"
   },
   "players_base_per100_2026": {
     "file": "data/raw/players_base_per100_2026.csv",
-    "rows": 498,
+    "rows": 499,
     "source": "stats.nba.com via nba_api LeagueDashPlayerStats {'season': '2026-27', 'measure_type_detailed_defense': 'Base', 'per_mode_detailed': 'Per100Possessions'}",
-    "pulled_at_utc": "2026-12-15 17:34"
+    "pulled_at_utc": "2026-12-18 20:03"
   },
   "players_advanced_2026": {
     "file": "data/raw/players_advanced_2026.csv",
-    "rows": 498,
+    "rows": 499,
     "source": "stats.nba.com via nba_api LeagueDashPlayerStats {'season': '2026-27', 'measure_type_detailed_defense': 'Advanced', 'per_mode_detailed': 'PerGame'}",
-    "pulled_at_utc": "2026-12-15 17:34"
+    "pulled_at_utc": "2026-12-18 20:03"
   },
   "players_base_totals_2025": {
     "file": "data/raw/players_base_totals_2025.csv",
     "rows": 582,
     "source": "stats.nba.com via nba_api LeagueDashPlayerStats {'season': '2025-26', 'measure_type_detailed_defense': 'Base', 'per_mode_detailed': 'Totals'}",
-    "pulled_at_utc": "2026-12-15 17:34"
+    "pulled_at_utc": "2026-12-18 20:03"
   },
   "players_base_per100_2025": {
     "file": "data/raw/players_base_per100_2025.csv",
     "rows": 582,
     "source": "stats.nba.com via nba_api LeagueDashPlayerStats {'season': '2025-26', 'measure_type_detailed_defense': 'Base', 'per_mode_detailed': 'Per100Possessions'}",
-    "pulled_at_utc": "2026-12-15 17:34"
+    "pulled_at_utc": "2026-12-18 20:03"
   },
   "players_advanced_2025": {
     "file": "data/raw/players_advanced_2025.csv",
     "rows": 582,
     "source": "stats.nba.com via nba_api LeagueDashPlayerStats {'season': '2025-26', 'measure_type_detailed_defense': 'Advanced', 'per_mode_detailed': 'PerGame'}",
-    "pulled_at_utc": "2026-12-15 17:34"
+    "pulled_at_utc": "2026-12-18 20:03"
   },
   "players_rimdef_2026": {
     "file": "data/raw/players_rimdef_2026.csv",
-    "rows": 475,
+    "rows": 477,
     "source": "stats.nba.com via nba_api LeagueDashPtDefend {'season': '2026-27', 'defense_category': 'Less Than 6Ft'}",
-    "pulled_at_utc": "2026-12-15 17:34"
+    "pulled_at_utc": "2026-12-18 20:03"
   },
   "teams_base_2026": {
     "file": "data/raw/teams_base_2026.csv",
     "rows": 30,
     "source": "stats.nba.com via nba_api LeagueDashTeamStats {'season': '2026-27', 'measure_type_detailed_defense': 'Base'}",
-    "pulled_at_utc": "2026-12-15 17:34"
+    "pulled_at_utc": "2026-12-18 20:03"
   },
   "teams_advanced_2026": {
     "file": "data/raw/teams_advanced_2026.csv",
     "rows": 30,
     "source": "stats.nba.com via nba_api LeagueDashTeamStats {'season': '2026-27', 'measure_type_detailed_defense': 'Advanced'}",
-    "pulled_at_utc": "2026-12-15 17:34"
+    "pulled_at_utc": "2026-12-18 20:03"
   },
   "teams_four_factors_2026": {
     "file": "data/raw/teams_four_factors_2026.csv",
     "rows": 30,
     "source": "stats.nba.com via nba_api LeagueDashTeamStats {'season': '2026-27', 'measure_type_detailed_defense': 'Four Factors'}",
-    "pulled_at_utc": "2026-12-15 17:34"
+    "pulled_at_utc": "2026-12-18 20:03"
   },
   "teams_opponent_2026": {
     "file": "data/raw/teams_opponent_2026.csv",
     "rows": 30,
     "source": "stats.nba.com via nba_api LeagueDashTeamStats {'season': '2026-27', 'measure_type_detailed_defense': 'Opponent'}",
-    "pulled_at_utc": "2026-12-15 17:34"
+    "pulled_at_utc": "2026-12-18 20:03"
   },
   "teams_rimdef_2026": {
     "file": "data/raw/teams_rimdef_2026.csv",
     "rows": 30,
     "source": "stats.nba.com via nba_api LeagueDashPtTeamDefend {'season': '2026-27', 'defense_category': 'Less Than 6Ft'}",
-    "pulled_at_utc": "2026-12-15 17:34"
+    "pulled_at_utc": "2026-12-18 20:03"
   },
   "hawks_roster_2026": {
     "file": "data/raw/hawks_roster_2026.csv",
     "rows": 18,
     "source": "stats.nba.com via nba_api CommonTeamRoster {'team_id': 1610612737, 'season': '2026-27'}",
-    "pulled_at_utc": "2026-12-15 17:34"
+    "pulled_at_utc": "2026-12-18 20:03"
   },
   "salaries_2026_27": {
     "file": "data/raw/salaries_2026_27.csv",
     "rows": 529,
     "source": "https://raw.githubusercontent.com/ruhickson/nba-sponsorships/main/data/nba_players_2026_27.csv",
-    "pulled_at_utc": "2026-12-15 17:34"
+    "pulled_at_utc": "2026-12-18 20:03"
   },
   "salaries_crosscheck": {
     "file": "data/raw/salaries_crosscheck.csv",
     "rows": 464,
     "source": "https://raw.githubusercontent.com/willhatz/willhatzinfovizfinal/main/data/salaries.csv",
-    "pulled_at_utc": "2026-12-15 17:34"
+    "pulled_at_utc": "2026-12-18 20:03"
   },
   "bref_advanced": {
     "file": "data/raw/bref_advanced.csv",
     "rows": 1223,
     "source": "https://raw.githubusercontent.com/sumitrodatta/bball-reference-datasets/master/Data/Advanced.csv",
-    "pulled_at_utc": "2026-12-15 17:34"
+    "pulled_at_utc": "2026-12-18 20:03"
   },
   "bref_per_game": {
     "file": "data/raw/bref_per_game.csv",
     "rows": 1223,
     "source": "https://raw.githubusercontent.com/sumitrodatta/bball-reference-datasets/master/Data/Player%20Per%20Game.csv",
-    "pulled_at_utc": "2026-12-15 17:35"
+    "pulled_at_utc": "2026-12-18 20:03"
   }
 }
